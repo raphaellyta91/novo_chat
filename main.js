@@ -1,11 +1,7 @@
-import { app, BrowserWindow, ipcMain }  from "electron";
-import path from "path";
-import { fileURLToPath } from "url";
-import { salvarArquivo, lerArquivo, excluirArquivo } from "./banco_dados.js";
+const { app, BrowserWindow, ipcMain } = require("electron");
+const path = require("path");
+const { salvarArquivo, lerArquivo, excluirArquivo } = require("./banco_dados.js");
 
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 function criarJanela () {
     const largura = 600;
@@ -21,6 +17,7 @@ function criarJanela () {
         }
     })
     janela_1.loadFile('index.html')
+    //janela_1.webContents.openDevTools();
 
 
     const janela_2 = new BrowserWindow({
@@ -41,11 +38,11 @@ ipcMain.handle("listar-mensagens", () => {
 })
 
 ipcMain.handle("excluir-mensagens", () => {
-    return excluirArquivo()
+    excluirArquivo()
 })
 
 ipcMain.handle("salvar-mensagens", (event, payload) => {
-    return salvarArquivo(payload)
+    salvarArquivo(payload)
 })
 
 

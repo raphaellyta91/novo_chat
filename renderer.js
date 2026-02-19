@@ -13,7 +13,7 @@ document.getElementById('btnNome').addEventListener('click', () => {
     document.getElementById('chatArea').style.display = 'block';
 })
 
-document.getElementById('btnEnviarMsg').addEventListener('click', () =>{
+document.getElementById('btnEnviarMsg').addEventListener('click', async () =>{
     const msgInput = document.getElementById('msgInput');
     const texto = msgInput.value.trim();
 
@@ -29,14 +29,11 @@ document.getElementById('btnEnviarMsg').addEventListener('click', () =>{
     }
 
     msgInput.value = "";
-    
-    window.parseInt.salvarMensagem(mensagem);
-    //FUNÇÃO PARA SALVAR ESSA MENSAGEM
-
+    await window.api.salvarMensagens(mensagem);// Salvar mensagem no arquivo
 })
 
 document.getElementById('apagarHistorico').addEventListener('click', () => {
-    //FUNÇÃO PARA APAGAR TUDO    
+    window.api.excluirMensagens();  
 })
 
 function ajustarMensagem(mensagem, EhMinha) {
@@ -51,13 +48,8 @@ function ajustarMensagem(mensagem, EhMinha) {
     return caixa;
 }
 
-function carregarHistorico() {
-    //FUNÇÃO PARA CARREGAR O HISTORICO
-
-    const mensagens = [
-        {name: 'Daniel', text: 'Oi, como vc ta?', time: '01:28'},
-        {name: 'Rafaela', text: 'Estou bem e vc?', time: '01:29'},
-    ];
+async function carregarHistorico() {
+    const mensagens = await window.api.listarMensagens();// espere retornar todas as mensagens
 
     const listaMsgs = document.getElementById('listaMsgs');
     listaMsgs.innerHTML = ''; //Limpa todas as mensagens do elemento
