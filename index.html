@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Chat</title>
+    
+    <link href="estilo.css" rel="stylesheet">
+
+</head>
+<body>
+    <div class="container">
+        <!-- Nome do Usuário-->
+        <div class="meuNome">
+            <label for="nameInput">
+                Meu nome
+            </label>
+            <input type="text" id="nomeInput">
+            <button type="button" id="btnNome">Salvar</button>
+        </div>
+        <!-- Area do chat-->
+        <div class="chatArea" id="chatArea">
+            <!-- Lista de Mensagens -->
+            <div id="listaMsgs"></div>
+
+            <!-- Caixa de envio de mensagem -->
+            <div class="chat">
+                <input type="text" id="msgInput">
+                <button type="button" id="btnEnviarMsg">Enviar</button>
+            </div>
+        </div>
+        <button id="apagarHistorico">Limpar histórico</button>
+    </div>
+</body>
+<script src="renderer.js"></script>
+</html>

@@ -1,0 +1,49 @@
+{
+  "name": "chat",
+  "version": "1.0.0",
+  "description": "Aplicação desktop feita com Electron",
+  "homepage": "https://example.com/chat",
+  "author": {
+    "name": "Rafaela",
+    "email": "rafaela@email.com"
+  },
+  "main": "main.js",
+  "type": "module",
+
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron main.js",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^39.2.4",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.exemplo.chat",
+    "productName": "Chat",
+    "files": [
+      "**/*"
+    ],
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "maintainer": "Rafaela <rafaela@email.com>"
+    }
+  }
+
+}
